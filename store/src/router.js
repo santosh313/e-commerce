@@ -11,18 +11,18 @@ const routes = [
 			requiresLogin: true
 		}
 	},
-	{
-		path: '/checkout',
-		name :'CheckoutPage',
-		meta : {
-			requiresLogin: true
-		}
-	}
 	// {
-	// 	name: "Login",
-	// 	path: "/account/login",
-	// 	component: () => import("@/pages/Login.vue"),
-	// },
+	// 	path: '/checkout',
+	// 	name :'CheckoutPage',
+	// 	meta : {
+	// 		requiresLogin: true
+	// 	}
+	// }
+	{
+		name: "Login",
+		path: "/account/login",
+		component: () => import("@/pages/Login.vue"),
+	},
 ]
 
 const router = createRouter({
@@ -38,20 +38,20 @@ router.beforeEach(async (to, from, next) => {
 		isLoggedIn = false
 	}
 	 
-	if(to.meta.requiresLogin && !isLoggedIn){
-		window.location.href= "/login?redirect-to=/store";
+	// if(to.meta.requiresLogin && !isLoggedIn){
+	// 	window.location.href= "/login?redirect-to=/store";
 
 		
-	}
-	next();
-
-	// if (to.name === "Login" && isLoggedIn) {
-	// 	next({ name: "Home" })
-	// } else if (to.name !== "Login" && !isLoggedIn) {
-	// 	next({ name: "Login" })
-	// } else {
-	// 	next()
 	// }
+	// next();
+
+	if (to.name === "Login" && isLoggedIn) {
+		next({ name: "Home" })
+	} else if (to.name !== "Login" && !isLoggedIn) {
+		next({ name: "Login" })
+	} else {
+		next()
+	}
 })
 
 export default router
